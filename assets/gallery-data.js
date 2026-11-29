@@ -1,5 +1,13 @@
 const GALLERY = [
 {
+"c": "reform",
+"t": "부산 김해 식기세척기 자리 만들기 60cm가 넘는 서랍장",
+"d": "2026. 11. 29.",
+"u": "https://blog.naver.com/supermans8157/224491962433",
+"img": "assets/gallery/auto/224491962433.jpg",
+"ts": "2026-11-29T08:00:00+09:00"
+},
+{
 "c": "crack",
 "t": "울산 경주 싱크대상판 파손 깨짐 교체없이 수리 복원",
 "d": "2026. 11. 28.",
@@ -454,14 +462,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/supermans8157/224365944015",
 "img": "assets/gallery/reform/224365944015_0.jpg",
 "ts": "2026-08-02T00:00:00+09:00"
-},
-{
-"c": "reform",
-"t": "울산 냉장고장 리폼, 가운데 중간판 제거 후 틈새장 설치로 수납까지 해결!",
-"d": "2026. 7. 30.",
-"u": "https://blog.naver.com/supermans8157/224360956503",
-"img": "assets/gallery/reform/224360956503_0.jpg",
-"ts": "2026-07-30T00:00:00+09:00"
 },
 {
 "c": "cutting",
