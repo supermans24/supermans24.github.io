@@ -1,5 +1,13 @@
 const GALLERY = [
 {
+"c": "polish",
+"t": "부산 양산 검은색 인조대리석상판 얼룩 제거 연마광택",
+"d": "2026. 11. 30.",
+"u": "https://blog.naver.com/supermans8157/224488989709",
+"img": "assets/gallery/auto/224488989709.jpg",
+"ts": "2026-11-30T09:10:00+09:00"
+},
+{
 "c": "reform",
 "t": "부산 김해 식기세척기 자리 만들기 60cm가 넘는 서랍장",
 "d": "2026. 11. 29.",
@@ -430,14 +438,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/supermans8157/224383367748",
 "img": "assets/gallery/polish/224383367748_0.jpg",
 "ts": "2026-08-19T00:00:00+09:00"
-},
-{
-"c": "polish",
-"t": "부산 해운대 싱크대 상판 연마광택 - 오래된 인조대리석 깨끗하게 복원",
-"d": "2026. 8. 16.",
-"u": "https://blog.naver.com/supermans8157/224380365445",
-"img": "assets/gallery/polish/224380365445_0.jpg",
-"ts": "2026-08-16T00:00:00+09:00"
 },
 {
 "c": "reform",
