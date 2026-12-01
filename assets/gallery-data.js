@@ -1,5 +1,13 @@
 const GALLERY = [
 {
+"c": "reform",
+"t": "부산 양산 상가 건물 화장실 세면대아래 수납장 교체",
+"d": "2026. 12. 1.",
+"u": "https://blog.naver.com/supermans8157/224492020545",
+"img": "assets/gallery/auto/224492020545.jpg",
+"ts": "2026-12-01T09:50:00+09:00"
+},
+{
 "c": "polish",
 "t": "부산 양산 검은색 인조대리석상판 얼룩 제거 연마광택",
 "d": "2026. 11. 30.",
@@ -454,14 +462,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/supermans8157/224369334020",
 "img": "assets/gallery/reform/224369334020_0.png",
 "ts": "2026-08-05T00:00:00+09:00"
-},
-{
-"c": "reform",
-"t": "부산 식기세척기 철거 후 하부장 설치｜싱크대 상판 금간 곳 보수",
-"d": "2026. 8. 2.",
-"u": "https://blog.naver.com/supermans8157/224365944015",
-"img": "assets/gallery/reform/224365944015_0.jpg",
-"ts": "2026-08-02T00:00:00+09:00"
 },
 {
 "c": "cutting",
