@@ -4,4 +4,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://supermans24.github.io/sitemap.xml
+Sitemap: https://www.supermans.co.kr/sitemap.xml
