@@ -1,0 +1,2 @@
+# GitHub Pages(Jekyll) 빌드 설정: 사이트 주소로 내보내지 않을 것
+exclude: [scripts, README.md]

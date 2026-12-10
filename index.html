@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>슈퍼맨즈 주방·집수리 — 싱크대 상판수리·로봇청소기장 리폼 | 부산·양산·울산·경남 전역</title>
 <meta name="description" content="싱크대 상판 크랙 복원, 연마광택, 싱크볼·후드 교체, 로봇청소기장 리폼 전문. 부산·양산·울산·김해·창원·대구 등 경상도 전역 출장. 사진 문자견적, 연중무휴.">
 <meta name="robots" content="index,follow">
@@ -16,9 +18,7 @@
 <meta property="og:url" content="https://supermans24.github.io/">
 <meta name="geo.region" content="KR-48">
 <meta name="geo.placename" content="경상남도 양산시">
-<!-- 네이버 서치어드바이저 소유확인 메타태그를 발급받으면 아래 줄의 주석을 풀고 content를 채우세요 -->
 <meta name="naver-site-verification" content="f5883b6ddae3481b1113b6901a6ad24adddf009a">
-<!-- <meta name="google-site-verification" content=""> -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,8 +50,7 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --bg:#faf8f3; --bg2:#f3efe6; --white:#ffffff;
@@ -269,19 +268,17 @@ section{padding:104px 0}
 .f-g input,.f-g select,.f-g textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:11px;padding:13px 15px;font-size:14.5px;font-family:inherit;color:var(--ink);transition:.2s}
 .f-g input:focus,.f-g select:focus,.f-g textarea:focus{outline:0;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(176,139,52,.12)}
 .f-g textarea{min-height:96px;resize:vertical}
-.up{border:2px dashed #ddd2b8;border-radius:14px;background:#fdfbf5;padding:26px 16px;text-align:center;cursor:pointer;transition:.25s}
-.up:hover,.up.drag{border-color:var(--gold);background:#fbf5e6}
-.up .big{font-size:26px}
-.up p{font-size:13.5px;color:var(--sub);margin-top:6px}
-.up p b{color:var(--gold3)}
-.previews{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.previews .pv{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-.previews img{width:100%;height:100%;object-fit:cover}
-.previews button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(33,29,22,.8);color:#fff;font-size:11px;cursor:pointer;line-height:1}
 .f-submit{width:100%;margin-top:8px;padding:17px;border-radius:13px;background:var(--ink);color:#fff;font-size:16px;font-weight:800;border:0;cursor:pointer;transition:.25s}
 .f-submit:hover{background:var(--gold3);transform:translateY(-2px)}
+.f-photo{font-size:13px;color:var(--sub);margin:2px 0 14px;line-height:1.6}
+.q-result{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.q-result[hidden],.q-rb[hidden]{display:none}
+.q-result p{font-size:13.5px;color:var(--ink);line-height:1.6;margin-bottom:10px}
+.q-result textarea{width:100%;min-height:168px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:12px 14px;font-size:14px;font-family:inherit;color:var(--ink);resize:vertical}
+.q-result-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q-rb{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;border:1.5px solid var(--gold3);background:#fff;color:var(--gold3);font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;transition:.2s}
+.q-rb:hover{background:var(--gold3);color:#fff}
 .f-note{font-size:12px;color:var(--faint);margin-top:12px;text-align:center}
-.f-ok{display:none;background:#f0f7ec;border:1px solid #cfe3c2;color:#3c6b2a;border-radius:12px;padding:14px 18px;font-size:14px;font-weight:700;margin-bottom:16px}
 
 /* ---------- area ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;max-width:760px;margin:0 auto}
@@ -503,7 +500,7 @@ footer .biz b{color:#d8cfbf}
         <div class="q-direct">
           <h3>바로 연결하기 <em>· 연중무휴</em></h3>
           <div class="q-btns">
-            <a class="q-kakao" id="kakaoBtn" href="#">💬 카카오톡으로 견적 문의</a>
+            <a class="q-kakao" id="kakaoBtn" href="sms:010-3834-8157">💬 카카오톡으로 견적 문의</a>
             <a class="q-call1" href="tel:010-3834-8157">📞 010-3834-8157</a>
             <a class="q-sms1" href="sms:010-3834-8157">✉ 문자견적 ①</a>
             <a class="q-call2" href="tel:010-8523-1187">📞 010-8523-1187</a>
@@ -511,37 +508,34 @@ footer .biz b{color:#d8cfbf}
           </div>
         </div>
       </div>
-      <form class="q-form rv" id="qForm" method="POST" enctype="multipart/form-data">
-        <div class="f-ok" id="fOk">✅ 견적 요청이 접수되었습니다! 확인 후 바로 연락드리겠습니다.</div>
+      <form class="q-form rv" id="qForm" method="dialog">
         <h3>온라인 견적 요청</h3>
-        <p class="sub">사진을 첨부하면 더 빠르고 정확한 견적을 받을 수 있어요.</p>
+        <p class="sub">내용을 적으면 문자 앱에 그대로 채워집니다.</p>
         <div class="f-row">
-          <div class="f-g"><label>성함 <em>*</em></label><input name="성함" required placeholder="홍길동"></div>
-          <div class="f-g"><label>연락처 <em>*</em></label><input name="연락처" required type="tel" placeholder="010-0000-0000"></div>
+          <div class="f-g"><label for="q-name">성함 <em>*</em></label><input id="q-name" name="성함" required placeholder="홍길동" autocomplete="name"></div>
+          <div class="f-g"><label for="q-area">지역 <em>*</em></label><input id="q-area" name="지역" required placeholder="예: 부산 해운대구"></div>
         </div>
-        <div class="f-row">
-          <div class="f-g"><label>지역 <em>*</em></label><input name="지역" required placeholder="예: 부산 해운대구"></div>
-          <div class="f-g"><label>작업 종류</label>
-            <select name="작업종류">
-              <option>상판 깨짐·크랙 복원</option><option>상판 연마·광택</option>
-              <option>로봇청소기장 리폼</option><option>타공·절단·메꿈</option>
-              <option>싱크볼·수전 교체</option><option>주방 후드 교체</option>
-              <option>싱크대장 리폼</option><option>아트월·구멍 복원</option><option>기타·모름</option>
-            </select>
+        <div class="f-g"><label for="q-work">작업 종류</label>
+          <select id="q-work" name="작업종류">
+            <option>상판 깨짐·크랙 복원</option><option>상판 연마·광택</option>
+            <option>로봇청소기장 리폼</option><option>타공·절단·메꿈</option>
+            <option>싱크볼·수전 교체</option><option>주방 후드 교체</option>
+            <option>싱크대장 리폼</option><option>아트월·구멍 복원</option><option>기타·모름</option>
+          </select>
+        </div>
+        <div class="f-g"><label for="q-body">요청 내용</label><textarea id="q-body" name="내용" placeholder="어떤 상태인지, 언제쯤 시공을 원하시는지 적어주세요."></textarea></div>
+        <p class="f-photo">현장 사진은 문자에 첨부해 주세요. 가까이 한 장, 멀리서 한 장 이상이면 견적이 정확해집니다.</p>
+        <button class="f-submit" type="submit">문자로 견적 보내기</button>
+        <div class="q-result" id="qResult" hidden>
+          <p id="qResultMsg"></p>
+          <textarea id="qResultText" readonly rows="5" aria-label="만들어진 문자 문구"></textarea>
+          <div class="q-result-btns">
+            <button type="button" class="q-rb" id="qCopy">문구 복사</button>
+            <a class="q-rb" id="qOpenSms" href="sms:010-3834-8157" hidden>문자 앱 열기</a>
+            <a class="q-rb" id="qKakao" href="#" hidden>카카오톡으로 보내기</a>
           </div>
         </div>
-        <div class="f-g"><label>요청 내용</label><textarea name="내용" placeholder="어떤 상태인지, 언제쯤 시공을 원하시는지 적어주세요."></textarea></div>
-        <div class="f-g">
-          <label>현장 사진 <em>(가까이 + 멀리, 여러 장일수록 정확)</em></label>
-          <div class="up" id="upZone">
-            <div class="big">📷</div>
-            <p><b>클릭</b>하거나 사진을 <b>끌어다 놓으세요</b><br>JPG·PNG · 최대 5장</p>
-          </div>
-          <input type="file" id="upInput" name="attachment" accept="image/*" multiple hidden>
-          <div class="previews" id="previews"></div>
-        </div>
-        <button class="f-submit" type="submit">📨 견적 요청 보내기</button>
-        <p class="f-note">보내주신 정보는 견적 상담에만 사용됩니다.</p>
+        <p class="f-note">이 홈페이지는 입력한 내용을 저장하거나 다른 곳으로 보내지 않습니다. 문자 앱에서 내용을 확인하고 직접 보내시면 됩니다.</p>
       </form>
     </div>
   </div>
@@ -596,203 +590,16 @@ footer .biz b{color:#d8cfbf}
 </footer>
 
 <div class="float-call">
-  <a class="k" id="kakaoFloat" href="#" title="카카오톡 문의">💬</a>
+  <a class="k" id="kakaoFloat" href="sms:010-3834-8157" title="카카오톡 문의">💬</a>
   <a class="c" href="tel:010-3834-8157" title="전화 상담">📞</a>
 </div>
 <div class="sticky-bar">
-  <a class="k" id="kakaoSticky" href="#">💬 카톡견적</a>
+  <a class="k" id="kakaoSticky" href="sms:010-3834-8157">💬 카톡견적</a>
   <a class="s" href="sms:010-3834-8157">✉ 문자견적</a>
   <a class="c" href="tel:010-3834-8157">📞 전화</a>
 </div>
 
 <script src="assets/gallery-data.js"></script>
-<script>
-/* ============ 설정 ============ */
-const CONFIG = {
-  // 견적 폼 수신 이메일 (FormSubmit 무료 서비스). 실제 이메일로 바꾼 뒤 첫 요청 1회를 보내면
-  // 해당 메일로 활성화 링크가 옵니다. 링크 클릭 후부터 정상 수신됩니다.
-  QUOTE_EMAIL: "",
-  // 카카오톡 채널/오픈채팅 URL (예: https://pf.kakao.com/_xxxxxx 또는 https://open.kakao.com/o/xxxx)
-  KAKAO_URL: ""
-};
-
-/* ============ 헤더 스크롤 ============ */
-const hd = document.getElementById("hd");
-addEventListener("scroll", () => hd.classList.toggle("solid", scrollY > 40), {passive: true});
-hd.classList.toggle("solid", scrollY > 40);
-
-/* ============ 히어로 배경 슬라이드 ============ */
-const heroSlides = [...document.querySelectorAll("#heroBg .slide")];
-const heroDots = [...document.querySelectorAll("#heroDots i")];
-let heroIdx = 0, heroTimer;
-function heroGo(n) {
-  heroIdx = (n + heroSlides.length) % heroSlides.length;
-  heroSlides.forEach((s, i) => s.classList.toggle("on", i === heroIdx));
-  heroDots.forEach((d, i) => d.classList.toggle("on", i === heroIdx));
-}
-function heroAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => heroGo(heroIdx + 1), 6000); }
-heroDots.forEach((d, i) => d.onclick = () => { heroGo(i); heroAuto(); });
-heroAuto();
-
-/* ============ 왜 슈퍼맨즈 슬라이드 ============ */
-const whyImgs = [...document.querySelectorAll("#whySlides img")];
-let whyIdx = 0;
-setInterval(() => {
-  whyIdx = (whyIdx + 1) % whyImgs.length;
-  whyImgs.forEach((im, i) => im.classList.toggle("on", i === whyIdx));
-}, 4200);
-
-/* ============ 스크롤 리빌 ============ */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), {threshold: .14});
-document.querySelectorAll(".rv, .stagger").forEach(el => io.observe(el));
-
-/* ============ 카운터 ============ */
-const cio = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const el = e.target, end = +el.dataset.count, t0 = performance.now();
-  const tick = t => {
-    const p = Math.min((t - t0) / 1400, 1);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + "+";
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-  cio.unobserve(el);
-}), {threshold: .6});
-document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
-
-/* ============ CTA 밴드 패럴럭스 ============ */
-const bandBg = document.getElementById("bandBg");
-addEventListener("scroll", () => {
-  const r = bandBg.parentElement.getBoundingClientRect();
-  if (r.bottom > 0 && r.top < innerHeight)
-    bandBg.style.transform = `translateY(${(r.top - innerHeight/2) * 0.12}px)`;
-}, {passive: true});
-
-/* ============ 비포/애프터 슬라이더 ============ */
-document.querySelectorAll("[data-ba]").forEach(w => {
-  const after = w.querySelector(".ba-after"), bar = w.querySelector(".ba-bar"), knob = w.querySelector(".ba-knob");
-  const bTag = w.querySelector(".ba-tag.b"), aTag = w.querySelector(".ba-tag.a");
-  const set = pct => {
-    pct = Math.max(2, Math.min(98, pct));
-    after.style.clipPath = `inset(0 0 0 ${pct}%)`;
-    bar.style.left = knob.style.left = pct + "%";
-    const tp = Math.max(24, Math.min(76, pct));   // 라벨은 손잡이를 따라가되 화면 밖으로 안 나가게
-    bTag.style.left = aTag.style.left = tp + "%";
-  };
-  const move = x => {
-    const r = w.getBoundingClientRect();
-    set((x - r.left) / r.width * 100);
-  };
-  w.addEventListener("pointerdown", e => { try { w.setPointerCapture(e.pointerId); } catch {} move(e.clientX); });
-  w.addEventListener("pointermove", e => { if (e.buttons) move(e.clientX); });
-  set(50);
-});
-
-/* ============ 갤러리 ============ */
-const CATS = {
-  all: "전체", robot: "로봇청소기장", crack: "상판 깨짐·크랙", polish: "연마광택",
-  hood_sink: "후드·싱크볼", reform: "싱크대 리폼", cutting: "타공·메꿈"
-};
-const PAGE = 9;
-let cat = "all", shown = PAGE;
-const tabs = document.getElementById("tabs"), grid = document.getElementById("grid"), moreBtn = document.getElementById("moreBtn");
-Object.entries(CATS).forEach(([k, v]) => {
-  const b = document.createElement("button");
-  b.textContent = v; b.dataset.cat = k;
-  if (k === cat) b.classList.add("on");
-  b.onclick = () => { cat = k; shown = PAGE;
-    tabs.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-    render(); };
-  tabs.appendChild(b);
-});
-function items() { return cat === "all" ? GALLERY : GALLERY.filter(g => g.c === cat); }
-function render() {
-  const list = items();
-  grid.innerHTML = "";
-  list.slice(0, shown).forEach((g, i) => {
-    const a = document.createElement("a");
-    a.href = g.u; a.target = "_blank"; a.rel = "noopener";
-    a.className = "rv"; a.style.transitionDelay = (i % 3) * 0.08 + "s";
-    a.innerHTML = `<div class="im"><img loading="lazy" src="${g.img}" alt="${g.t}"></div>
-      <div class="tx"><h4>${g.t}</h4><span>${CATS[g.c] || ""} · ${g.d}</span></div>`;
-    grid.appendChild(a);
-    io.observe(a);
-  });
-  moreBtn.style.display = shown < list.length ? "" : "none";
-}
-moreBtn.onclick = () => { shown += PAGE; render(); };
-render();
-
-/* ============ 카카오 버튼 ============ */
-["kakaoBtn", "kakaoFloat", "kakaoSticky"].forEach(id => {
-  const el = document.getElementById(id);
-  if (CONFIG.KAKAO_URL) { el.href = CONFIG.KAKAO_URL; el.target = "_blank"; el.rel = "noopener"; }
-  else { el.href = "sms:010-3834-8157?body=" + encodeURIComponent("[견적문의] 사진과 함께 지역/작업내용을 보내주세요"); }
-});
-
-/* ============ 견적 폼 ============ */
-const qForm = document.getElementById("qForm");
-const upZone = document.getElementById("upZone"), upInput = document.getElementById("upInput"), previews = document.getElementById("previews");
-let files = [];
-const MAX_FILES = 5, MAX_MB = 20;
-
-upZone.onclick = () => upInput.click();
-["dragover", "dragenter"].forEach(ev => upZone.addEventListener(ev, e => { e.preventDefault(); upZone.classList.add("drag"); }));
-["dragleave", "drop"].forEach(ev => upZone.addEventListener(ev, e => { e.preventDefault(); upZone.classList.remove("drag"); }));
-upZone.addEventListener("drop", e => addFiles(e.dataTransfer.files));
-upInput.onchange = () => addFiles(upInput.files);
-
-function addFiles(list) {
-  for (const f of list) {
-    if (!f.type.startsWith("image/")) continue;
-    if (files.length >= MAX_FILES) { alert(`사진은 최대 ${MAX_FILES}장까지 첨부됩니다.`); break; }
-    files.push(f);
-  }
-  const total = files.reduce((s, f) => s + f.size, 0) / 1048576;
-  if (total > MAX_MB) { alert(`사진 용량 합계가 ${MAX_MB}MB를 넘습니다. 몇 장을 빼주세요.`); }
-  drawPreviews();
-}
-function drawPreviews() {
-  previews.innerHTML = "";
-  files.forEach((f, i) => {
-    const d = document.createElement("div");
-    d.className = "pv";
-    d.innerHTML = `<img src="${URL.createObjectURL(f)}"><button type="button" aria-label="삭제">✕</button>`;
-    d.querySelector("button").onclick = () => { files.splice(i, 1); drawPreviews(); };
-    previews.appendChild(d);
-  });
-}
-
-qForm.onsubmit = async e => {
-  e.preventDefault();
-  if (!CONFIG.QUOTE_EMAIL) {
-    // 수신 이메일 미설정 시: 문자 앱으로 우아하게 대체
-    const v = n => qForm.elements[n].value;
-    const body = `[홈페이지 견적문의]\n성함: ${v("성함")}\n지역: ${v("지역")}\n작업: ${v("작업종류")}\n내용: ${v("내용")}\n(현장 사진도 이 문자에 첨부해 주세요)`;
-    location.href = "sms:010-3834-8157?body=" + encodeURIComponent(body);
-    return;
-  }
-  const btn = qForm.querySelector(".f-submit");
-  btn.disabled = true; btn.textContent = "보내는 중…";
-  const fd = new FormData(qForm);
-  fd.delete("attachment");
-  files.forEach((f, i) => fd.append(i === 0 ? "attachment" : "attachment" + i, f));
-  fd.append("_subject", "🔧 슈퍼맨즈 홈페이지 견적문의");
-  fd.append("_template", "table");
-  fd.append("_captcha", "false");
-  try {
-    const r = await fetch("https://formsubmit.co/ajax/" + CONFIG.QUOTE_EMAIL, {method: "POST", body: fd});
-    if (!r.ok) throw 0;
-    document.getElementById("fOk").style.display = "block";
-    qForm.reset(); files = []; drawPreviews();
-    document.getElementById("fOk").scrollIntoView({behavior: "smooth", block: "center"});
-  } catch {
-    alert("전송에 실패했습니다. 카카오톡이나 문자로 보내주시면 바로 확인하겠습니다.");
-  }
-  btn.disabled = false; btn.textContent = "📨 견적 요청 보내기";
-};
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>
