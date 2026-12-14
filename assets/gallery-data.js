@@ -1,5 +1,13 @@
 const GALLERY = [
 {
+"c": "robot",
+"t": "울산 경주 아이파크 드리미 로봇청소기장 리폼",
+"d": "2026. 12. 14.",
+"u": "https://blog.naver.com/supermans8157/224515553949",
+"img": "assets/gallery/auto/224515553949.png",
+"ts": "2026-12-14T13:56:18+09:00"
+},
+{
 "c": "reform",
 "t": "부산 울산 냉장고장 가벽 제거하고 하부 보강하기",
 "d": "2026. 12. 11.",
@@ -310,14 +318,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/superman1187/224418792854",
 "img": "assets/gallery/auto/224418792854.jpg",
 "ts": "2026-09-21T15:44:19+09:00"
-},
-{
-"c": "robot",
-"t": "울산 경주 로보락 로봇청소기장 빌트인 오 아래 서랍을 리폼했어요.",
-"d": "2026. 9. 21.",
-"u": "https://blog.naver.com/supermans8157/224418764306",
-"img": "assets/gallery/auto/224418764306.jpg",
-"ts": "2026-09-21T15:21:35+09:00"
 },
 {
 "c": "reform",
