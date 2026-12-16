@@ -1,5 +1,13 @@
 const GALLERY = [
 {
+"c": "polish",
+"t": "울산 경주 에일린의 뜰 상판연마광택 했어요.",
+"d": "2026. 12. 16.",
+"u": "https://blog.naver.com/supermans8157/224518804777",
+"img": "assets/gallery/auto/224518804777.png",
+"ts": "2026-12-16T13:42:16+09:00"
+},
+{
 "c": "robot",
 "t": "울산 경주 아이파크 드리미 로봇청소기장 리폼",
 "d": "2026. 12. 14.",
@@ -454,14 +462,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/supermans8157/224384731797",
 "img": "assets/gallery/reform/224384731797_0.jpg",
 "ts": "2026-08-20T00:00:00+09:00"
-},
-{
-"c": "polish",
-"t": "싱크대 교체없이 연마광택으로 깨끗하게, 비용은?",
-"d": "2026. 8. 19.",
-"u": "https://blog.naver.com/supermans8157/224383367748",
-"img": "assets/gallery/polish/224383367748_0.jpg",
-"ts": "2026-08-19T00:00:00+09:00"
 },
 {
 "c": "cutting",
