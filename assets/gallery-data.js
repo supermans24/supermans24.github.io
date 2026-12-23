@@ -1,5 +1,13 @@
 const GALLERY = [
 {
+"c": "reform",
+"t": "양산 김해 냉장고장 확장 중간판 제거하기",
+"d": "2026. 12. 22.",
+"u": "https://blog.naver.com/supermans8157/224526563890",
+"img": "assets/gallery/auto/224526563890.png",
+"ts": "2026-12-22T15:04:55+09:00"
+},
+{
 "c": "cutting",
 "t": "부산 김해 사각싱크볼 리젠스 ESQL858 설치 세제 디스펜서 구멍 뚫기",
 "d": "2026. 12. 21.",
@@ -462,14 +470,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/superman1187/224385615625",
 "img": "assets/gallery/auto/224385615625.jpg",
 "ts": "2026-08-21T14:25:00+09:00"
-},
-{
-"c": "reform",
-"t": "양산 싱크대 리폼 한 번에 해결! 오븐 철거·벽 복원·싱크볼 교체·상판 연마",
-"d": "2026. 8. 20.",
-"u": "https://blog.naver.com/supermans8157/224384731797",
-"img": "assets/gallery/reform/224384731797_0.jpg",
-"ts": "2026-08-20T00:00:00+09:00"
 },
 {
 "c": "cutting",
