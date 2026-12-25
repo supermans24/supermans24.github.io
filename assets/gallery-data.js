@@ -1,5 +1,21 @@
 const GALLERY = [
 {
+"c": "crack",
+"t": "부산 양산 대리석 싱크대 크랙 보수와 얼룩 제거까지",
+"d": "2026. 12. 25.",
+"u": "https://blog.naver.com/supermans8157/224529893907",
+"img": "assets/gallery/auto/224529893907.png",
+"ts": "2026-12-25T09:40:00+09:00"
+},
+{
+"c": "robot",
+"t": "진주 마산 로봇청소기 리폼 밥솥 슬라이드장 아래 설치하기",
+"d": "2026. 12. 24.",
+"u": "https://blog.naver.com/supermans8157/224529870629",
+"img": "assets/gallery/auto/224529870629.png",
+"ts": "2026-12-24T23:09:07+09:00"
+},
+{
 "c": "reform",
 "t": "양산 김해 냉장고장 확장 중간판 제거하기",
 "d": "2026. 12. 22.",
@@ -328,14 +344,6 @@ const GALLERY = [
 "ts": "2026-09-24T09:10:00+09:00"
 },
 {
-"c": "robot",
-"t": "포항 경주 로봇청소기장 로보락 직배수 리폼 2단 서랍 타일 바닥도 OK",
-"d": "2026. 9. 23.",
-"u": "https://blog.naver.com/superman1187/224421305117",
-"img": "assets/gallery/auto/224421305117.jpg",
-"ts": "2026-09-23T22:08:07+09:00"
-},
-{
 "c": "hood_sink",
 "t": "창원 김해 엠보코팅 사각싱크볼 세제함 있는 아티잔 PEDU 설치 사례",
 "d": "2026. 9. 21.",
@@ -414,14 +422,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/supermans8157/224407173801",
 "img": "assets/gallery/auto/224407173801.jpg",
 "ts": "2026-09-11T08:00:00+09:00"
-},
-{
-"c": "crack",
-"t": "가스레인지 옆 싱크대 상판이 갈라졌어요｜테이프 붙여둔 울산 수리",
-"d": "2026. 9. 10.",
-"u": "https://blog.naver.com/supermans8157/224400808952",
-"img": "assets/gallery/auto/224400808952.jpg",
-"ts": "2026-09-10T10:00:00+09:00"
 },
 {
 "c": "cutting",
