@@ -1,5 +1,13 @@
 const GALLERY = [
 {
+"c": "hood_sink",
+"t": "부산 김해 싱크대 물샘 싱크볼 아래 합판 교체",
+"d": "2026. 12. 29.",
+"u": "https://blog.naver.com/supermans8157/224529911345",
+"img": "assets/gallery/auto/224529911345.png",
+"ts": "2026-12-29T20:23:45+09:00"
+},
+{
 "c": "crack",
 "t": "울산 경주 싱크대 돌 상판 엔지니어드스톤 깨진부분 접합",
 "d": "2026. 12. 27.",
@@ -382,14 +390,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/superman1187/224412534735",
 "img": "assets/gallery/auto/224412534735.jpg",
 "ts": "2026-09-15T15:16:38+09:00"
-},
-{
-"c": "hood_sink",
-"t": "둥근 싱크볼 자리에 사각싱크볼이 들어갈까?｜창원 김해 EDU858·EK3001",
-"d": "2026. 9. 15.",
-"u": "https://blog.naver.com/supermans8157/224412423441",
-"img": "assets/gallery/auto/224412423441.jpg",
-"ts": "2026-09-15T13:50:40+09:00"
 },
 {
 "c": "cutting",
