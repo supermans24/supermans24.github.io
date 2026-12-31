@@ -1,5 +1,21 @@
 const GALLERY = [
 {
+"c": "polish",
+"t": "부산 창원 싱크대연마와 서랍 1칸 교체 수리",
+"d": "2026. 12. 31.",
+"u": "https://blog.naver.com/supermans8157/224537252912",
+"img": "assets/gallery/auto/224537252912.png",
+"ts": "2026-12-31T09:30:00+09:00"
+},
+{
+"c": "robot",
+"t": "양산 울산 싱크대 하부장 로봇청소기 직배수를 고려한 공간 활용",
+"d": "2026. 12. 30.",
+"u": "https://blog.naver.com/supermans8157/224537159090",
+"img": "assets/gallery/auto/224537159090.png",
+"ts": "2026-12-30T20:57:14+09:00"
+},
+{
 "c": "hood_sink",
 "t": "부산 김해 싱크대 물샘 싱크볼 아래 합판 교체",
 "d": "2026. 12. 29.",
@@ -312,14 +328,6 @@ const GALLERY = [
 "ts": "2026-10-03T09:00:00+09:00"
 },
 {
-"c": "robot",
-"t": "포항 대구 로봇청소기 직배수 설치를 위한 싱크대 하부 개조",
-"d": "2026. 10. 2.",
-"u": "https://blog.naver.com/supermans8157/224429324070",
-"img": "assets/gallery/auto/224429324070.jpg",
-"ts": "2026-10-02T13:23:44+09:00"
-},
-{
 "c": "hood_sink",
 "t": "부산 울산 사각싱크볼 교체｜백조 CESWSR·깜뽀르떼 플러스·벨뽀르떼 비교 차이는?",
 "d": "2026. 10. 1.",
@@ -462,14 +470,6 @@ const GALLERY = [
 "u": "https://blog.naver.com/supermans8157/224386924381",
 "img": "assets/gallery/reform/224386924381_0.jpg",
 "ts": "2026-08-22T00:00:00+09:00"
-},
-{
-"c": "polish",
-"t": "싱크대 상판 연마 광택 방법, 현장 시공 사례로 설명해 봄",
-"d": "2026. 8. 21.",
-"u": "https://blog.naver.com/superman1187/224385615625",
-"img": "assets/gallery/auto/224385615625.jpg",
-"ts": "2026-08-21T14:25:00+09:00"
 },
 {
 "c": "cutting",
