@@ -94,9 +94,12 @@ body:has(.fix) header:not(.solid){background:linear-gradient(rgba(28,25,20,.62),
 .fx{user-select:none;-webkit-user-select:none}
 .hero.fix h1{font-size:clamp(32px,3.1vw,50px)}.hero.fix p{max-width:250px}.hero.fix p span{white-space:nowrap}
 /* 2안: 작업하는 사람 */
-.hero.man{display:grid;grid-template-columns:43fr 57fr;background:#23201b;max-height:900px}
-.man-t{align-self:center;padding:72px 32px 0 max(32px,calc((100vw - 1288px)/2 + 32px))}.hero.man h1{font-size:clamp(34px,3.5vw,52px)}
-.hero.man>img{width:100%;height:100%;object-fit:cover}body:has(.man) header:not(.solid){background:linear-gradient(rgba(28,25,20,.7),rgba(28,25,20,0))}
+.hero.man{display:grid;grid-template-columns:38fr 62fr;background:#23201b;max-height:900px}
+header .wrap{max-width:1560px}.man-t{align-self:center;padding:72px 32px 0 max(32px,calc((100vw - 1560px)/2 + 32px))}.hero.man h1{font-size:clamp(34px,3.5vw,52px)}
+.man-s{position:relative;min-height:0;overflow:hidden}.man-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}.man-s img.on{opacity:1}
+.man-d{position:absolute;right:22px;bottom:20px;display:flex;gap:5px}.man-d i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 3px rgba(0,0,0,.35);transition:background .4s,width .4s}.man-d i.on{width:16px;border-radius:4px;background:#fff}
+@media(prefers-reduced-motion:reduce){.man-s img,.man-d i{transition:none}}
+body:has(.man) header:not(.solid){background:linear-gradient(rgba(28,25,20,.7),rgba(28,25,20,0))}
 .cols{display:flex;gap:4px;justify-content:flex-end}
 .cols button{width:48px;height:48px;border:0;background:none;display:grid;place-items:center}
 .cols button::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16);transition:transform .2s}
@@ -186,7 +189,7 @@ footer{background:#1d1b18;color:#bdb6a9;padding:52px 0;font-size:15px}.ft{displa
  .wrap{padding:0 20px}section{padding:76px 0}.sec-h{margin-bottom:28px}.sec-h p{font-size:16px}.sec-h.row{display:block}.lnk{display:inline-block;margin-top:8px}
  .hd{height:60px}.logo b{font-size:19px}.logo span{display:none}.hd-tel{font-size:16px}
  .hero p{font-size:16px;margin:10px 0 20px}.hero-cta .btn{flex:1;padding:0 12px}
- .hero.man{height:auto;min-height:0;max-height:none;grid-template-columns:1fr}.hero.man>img{order:-1;aspect-ratio:1/1;object-position:55% 50%}.man-t{padding:28px 20px 40px}
+ .hero.man{height:auto;min-height:0;max-height:none;grid-template-columns:1fr}.man-s{order:-1;aspect-ratio:1/1}.man-s img:first-child{object-position:55% 50%}.man-d{right:14px;bottom:12px}.man-t{padding:28px 20px 40px}
  .cols{justify-content:flex-start;margin-left:-7px}
  .svc{gap:32px 16px}.svc svg{width:50px;height:50px}.svc h3{font-size:17px;margin:10px 0 4px}.svc p{font-size:14.5px}
  .tags{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 20px;padding:0 20px;scrollbar-width:none}.tags button{flex:none;padding:0 16px}
@@ -238,7 +241,25 @@ footer{background:#1d1b18;color:#bdb6a9;padding:52px 0;font-size:15px}.ft{displa
     <p>주방 가구·설비 수리 전문. 대표 직접 시공.</p>
     <div class="hero-cta"><a class="btn btn-w" href="#quote">사진 견적</a><a class="btn btn-l" href="#gallery">시공사례</a></div>
   </div>
-  <img src="assets/work2.jpg" width="800" height="600" alt="싱크대 상판을 연마하는 슈퍼맨즈 대표" fetchpriority="high">
+  <div class="man-s" id="heroSlides">
+    <img class="on" src="assets/work2.jpg" width="800" height="600" alt="싱크대 상판을 연마하는 슈퍼맨즈 대표" fetchpriority="high">
+    <img data-src="assets/hero/polish-kitchen.webp" width="1400" height="1050" alt="상판 연마광택을 마친 주방">
+    <img data-src="assets/hero/fridge-cabinet.webp" width="1400" height="1105" alt="냉장고장을 넓히는 슈퍼맨즈 대표" style="object-position:38% 50%">
+    <img data-src="assets/hero/square-sink.webp" width="1400" height="1050" alt="새로 설치한 사각 싱크볼" style="object-position:72% 50%">
+    <img data-src="assets/hero/crack-repair.webp" width="1400" height="1050" alt="깨진 싱크대 상판을 복원하는 작업">
+    <img data-src="assets/hero/robot-nook.webp" width="1400" height="1050" alt="하부장을 고쳐 만든 로봇청소기 자리">
+    <img data-src="assets/hero/upper-cabinet.webp" width="1400" height="1050" alt="처진 상부장을 보수하는 슈퍼맨즈 대표" style="object-position:62% 50%">
+    <img data-src="assets/hero/hood.webp" width="1400" height="1050" alt="새로 교체한 주방 후드">
+    <img data-src="assets/hero/crack-inlay.webp" width="1400" height="1050" alt="갈라진 상판 틈을 메우는 작업" style="object-position:60% 50%">
+    <img data-src="assets/hero/dishwasher.webp" width="1400" height="945" alt="서랍장 자리에 맞춰 넣은 식기세척기">
+    <img data-src="assets/hero/fridge-wall.webp" width="1400" height="1050" alt="냉장고장 가벽을 떼어 내는 슈퍼맨즈 대표" style="object-position:45% 50%">
+    <img data-src="assets/hero/vanity.webp" width="1400" height="1050" alt="새로 교체한 세면대 아래 수납장" style="object-position:55% 50%">
+    <img data-src="assets/hero/polish-hands.webp" width="1400" height="1050" alt="복원한 상판을 연마하는 작업" style="object-position:62% 50%">
+    <img data-src="assets/hero/oven-cabinet.webp" width="1050" height="1120" alt="식기세척기 뺀 자리에 설치한 오븐장">
+    <img data-src="assets/hero/top-gloss.webp" width="1400" height="1208" alt="연마광택으로 윤을 되살린 상판">
+    <img data-src="assets/hero/kitchen-renewal.webp" width="1400" height="1050" alt="연마광택과 싱크볼·후드 교체를 마친 주방" style="object-position:42% 50%">
+    <div class="man-d" aria-hidden="true"></div>
+  </div>
 </div>
 
 <section id="services">

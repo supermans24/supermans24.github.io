@@ -101,6 +101,44 @@ function initHeader() {
   addEventListener("scroll", on, {passive: true}); on();
 }
 
+/* 첫 화면 사진 슬라이드: 첫 장만 바로 받고, 다음 장은 차례가 오기 전에 받아 둔 뒤 넘긴다 */
+function initHeroSlides() {
+  const box = document.getElementById("heroSlides");
+  if (!box) return;
+  const imgs = [...box.querySelectorAll("img")], dots = box.querySelector(".man-d");
+  if (imgs.length < 2) return;
+  const marks = imgs.map((_, i) => {
+    const d = document.createElement("i");
+    if (!i) d.className = "on";
+    if (dots) dots.appendChild(d);
+    return d;
+  });
+  const GAP = 3000;
+  let idx = 0, busy = false;
+  const ready = im => {
+    if (!im.getAttribute("src")) im.src = im.dataset.src;
+    return im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no; });
+  };
+  const show = n => {
+    idx = n;
+    imgs.forEach((im, i) => im.classList.toggle("on", i === n));
+    marks.forEach((d, i) => d.classList.toggle("on", i === n));
+  };
+  const step = () => {
+    // 안 보이는 동안(다른 탭, 아래로 내려간 뒤)에는 넘기지 않는다
+    if (busy || document.hidden || box.getBoundingClientRect().bottom < 0) return;
+    const n = (idx + 1) % imgs.length;
+    busy = true;
+    ready(imgs[n]).then(() => show(n), () => { imgs.splice(n, 1); marks.splice(n, 1)[0].remove(); })
+      .then(() => { busy = false; if (imgs.length > 1) ready(imgs[(idx + 1) % imgs.length]).catch(() => {}); });
+  };
+  const start = () => {
+    ready(imgs[1]).catch(() => {});
+    setInterval(step, GAP);
+  };
+  if (document.readyState === "complete") start(); else addEventListener("load", start, {once: true});
+}
+
 function initWhy() {
   const whyImgs = [...document.querySelectorAll("#whySlides img")];
   if (!whyImgs.length) return;
@@ -207,6 +245,7 @@ function initGallery() {
 run("kakao", initKakao);
 run("quoteForm", initQuoteForm);
 run("header", initHeader);
+run("heroSlides", initHeroSlides);
 run("why", initWhy);
 run("beforeAfter", initBeforeAfter);
 run("gallery", initGallery);
