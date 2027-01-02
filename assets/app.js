@@ -17,9 +17,6 @@ function smsHref(body) {
   return (isIOS ? `sms:${PHONE}&body=` : `sms:${PHONE}?body=`) + encodeURIComponent(body);
 }
 
-// 스크롤 리빌 관찰자 (갤러리에서도 쓰므로 공용)
-let io = null;
-
 function run(name, fn) {
   try { fn(); } catch (e) { console.error(name, e); }
 }
@@ -97,23 +94,11 @@ function initQuoteForm() {
 
 /* ============ 2. 화면 효과 ============ */
 function initHeader() {
-  const hd = document.getElementById("hd");
-  addEventListener("scroll", () => hd.classList.toggle("solid", scrollY > 40), {passive: true});
-  hd.classList.toggle("solid", scrollY > 40);
-}
-
-function initHero() {
-  const heroSlides = [...document.querySelectorAll("#heroBg .slide")];
-  const heroDots = [...document.querySelectorAll("#heroDots i")];
-  let heroIdx = 0, heroTimer;
-  function heroGo(n) {
-    heroIdx = (n + heroSlides.length) % heroSlides.length;
-    heroSlides.forEach((s, i) => s.classList.toggle("on", i === heroIdx));
-    heroDots.forEach((d, i) => d.classList.toggle("on", i === heroIdx));
-  }
-  function heroAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => heroGo(heroIdx + 1), 6000); }
-  heroDots.forEach((d, i) => d.addEventListener("click", () => { heroGo(i); heroAuto(); }));
-  heroAuto();
+  const hd = document.getElementById("hd"), on = () => {
+    hd.classList.toggle("solid", scrollY > 40);
+    document.body.classList.toggle("past", scrollY > innerHeight * .7);
+  };
+  addEventListener("scroll", on, {passive: true}); on();
 }
 
 function initWhy() {
@@ -126,48 +111,13 @@ function initWhy() {
   }, 4200);
 }
 
-function initReveal() {
-  const obs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
-  }), {threshold: .14});
-  io = obs;
-  document.querySelectorAll(".rv, .stagger").forEach(el => obs.observe(el));
-}
-
-function initCounters() {
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target, end = +el.dataset.count, t0 = performance.now();
-    const tick = t => {
-      const p = Math.min((t - t0) / 1400, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + "+";
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    cio.unobserve(el);
-  }), {threshold: .6});
-  document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
-}
-
-function initBand() {
-  const bandBg = document.getElementById("bandBg");
-  addEventListener("scroll", () => {
-    const r = bandBg.parentElement.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight)
-      bandBg.style.transform = `translateY(${(r.top - innerHeight / 2) * 0.12}px)`;
-  }, {passive: true});
-}
-
 function initBeforeAfter() {
   document.querySelectorAll("[data-ba]").forEach(w => {
     const after = w.querySelector(".ba-after"), bar = w.querySelector(".ba-bar"), knob = w.querySelector(".ba-knob");
-    const bTag = w.querySelector(".ba-tag.b"), aTag = w.querySelector(".ba-tag.a");
     const set = pct => {
       pct = Math.max(2, Math.min(98, pct));
       after.style.clipPath = `inset(0 0 0 ${pct}%)`;
       bar.style.left = knob.style.left = pct + "%";
-      const tp = Math.max(24, Math.min(76, pct));   // 라벨은 손잡이를 따라가되 화면 밖으로 안 나가게
-      bTag.style.left = aTag.style.left = tp + "%";
     };
     const move = x => {
       const r = w.getBoundingClientRect();
@@ -185,7 +135,7 @@ function initGallery() {
     all: "전체", robot: "로봇청소기장", crack: "상판 깨짐·크랙", polish: "연마광택",
     hood_sink: "후드·싱크볼", reform: "싱크대 리폼", cutting: "타공·메꿈"
   };
-  const PAGE = 9;
+  const PAGE = 8;
   const IMG_RE = /^assets\/gallery\/[\w\-\/]+\.(jpe?g|png|webp)$/i;
   const tabs = document.getElementById("tabs"), grid = document.getElementById("grid"), moreBtn = document.getElementById("moreBtn");
 
@@ -209,25 +159,31 @@ function initGallery() {
   }
 
   let cat = "all", shown = PAGE;
+  const btns = {};
   Object.entries(CATS).forEach(([k, label]) => {
     const b = document.createElement("button");
-    b.textContent = label; b.dataset.cat = k;
-    if (k === cat) b.classList.add("on");
+    b.type = "button"; b.textContent = label;
+    b.setAttribute("aria-pressed", String(k === cat));
     b.addEventListener("click", () => {
       cat = k; shown = PAGE;
-      tabs.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       render();
     });
-    tabs.appendChild(b);
+    tabs.appendChild(b); btns[k] = b;
   });
+  // 수리 항목을 누르면 그 작업의 사례만 골라 보여 준다
+  document.querySelectorAll(".svc [data-cat], .fx-s[data-cat]").forEach(a => a.addEventListener("click", e => {
+    const b = btns[a.dataset.cat]; if (!b) return;
+    e.preventDefault(); b.click();
+    tabs.previousElementSibling.scrollIntoView({block: "start"});
+  }));
   const items = () => cat === "all" ? all : all.filter(g => g.c === cat);
   function render() {
     const list = items();
     grid.replaceChildren();
-    list.slice(0, shown).forEach((g, i) => {
+    list.slice(0, shown).forEach(g => {
       const a = document.createElement("a");
       a.href = g.u; a.target = "_blank"; a.rel = "noopener";
-      a.className = "rv"; a.style.transitionDelay = (i % 3) * 0.08 + "s";
       const im = document.createElement("div"); im.className = "im";
       const img = document.createElement("img");
       img.loading = "lazy"; img.src = g.img; img.alt = g.t;
@@ -239,21 +195,18 @@ function initGallery() {
       tx.append(h4, sp);
       a.append(im, tx);
       grid.appendChild(a);
-      if (io) io.observe(a); else a.classList.add("in");
     });
     moreBtn.style.display = shown < list.length ? "" : "none";
   }
-  moreBtn.addEventListener("click", () => { shown += PAGE; render(); });
+  const more = () => { shown += PAGE; render(); };
+  moreBtn.addEventListener("click", more);
+  moreBtn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); more(); } });
   render();
 }
 
 run("kakao", initKakao);
 run("quoteForm", initQuoteForm);
 run("header", initHeader);
-run("hero", initHero);
 run("why", initWhy);
-run("reveal", initReveal);
-run("counters", initCounters);
-run("band", initBand);
 run("beforeAfter", initBeforeAfter);
 run("gallery", initGallery);
